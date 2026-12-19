@@ -1,0 +1,30 @@
+
+name: Build RODDO SONICVERSE VST3
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure project
+        run: cmake -S . -B build -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Upload VST3 build
+        uses: actions/upload-artifact@v4
+        with:
+          name: RODDO-SONICVERSE-Windows-VST3
+          path: build/**/*VST3*
+          if-no-files-found: warn
