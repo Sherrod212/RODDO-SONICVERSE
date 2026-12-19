@@ -25,7 +25,7 @@ juce_add_plugin(RODDO_SONICVERSE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
 )
-
+juce_generate_juce_header(RODDO_SONICVERSE)
 target_sources(RODDO_SONICVERSE PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
