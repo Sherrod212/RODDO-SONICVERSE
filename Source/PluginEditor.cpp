@@ -116,7 +116,7 @@ void RoddoSonicverseAudioProcessorEditor::paint(juce::Graphics& g)
     }
     g.setColour(muted);
     g.setFont(juce::Font(8.5f));
-    g.drawText("SOUND LIBRARY PREVIEW", 34, (int)bottom - 20, 180, 14);
+    g.drawText("SOUND LIBRARY PREVIEW", 34, (int)bottom - 20, 180, 14, juce::Justification::centredLeft);
 
     // Central spectrum display
     const float sx = centerX + 12.0f, sy = 151.0f;
